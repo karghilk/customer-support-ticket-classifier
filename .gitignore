@@ -1,0 +1,17 @@
+﻿.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.pyc
+.env
+.env.*
+models/
+checkpoints/
+*.joblib
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.zip
+runs/
