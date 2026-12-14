@@ -1,0 +1,30 @@
+CUSTOMER SUPPORT TICKET CLASSIFIER - DATASET SUMMARY
+Raw rows: 615
+Clean rows: 600
+Duplicates removed: 15
+Missing values after cleaning: 0
+
+SPLIT COUNTS
+train: 420 (70%)
+validation: 90 (15%)
+test: 90 (15%)
+
+CATEGORY COUNTS
+           total  train  validation  test
+category                                 
+account      120     84          18    18
+billing      120     84          18    18
+delivery     120     84          18    18
+product      120     84          18    18
+technical    120     84          18    18
+
+PRIORITY COUNTS
+          total  train  validation  test
+priority                                
+high        200    140          30    30
+low         200    140          30    30
+medium      200    140          30    30
+
+All 15 category-priority pairs: 40 total, 28 train, 6 validation, 6 test each.
+Exact text overlap between splits: 0
+Dataset validation: PASS
