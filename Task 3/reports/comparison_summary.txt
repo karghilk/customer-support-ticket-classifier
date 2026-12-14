@@ -1,0 +1,49 @@
+MODEL COMPARISON
+      model   target      split  accuracy  macro_f1  training_seconds  inference_ms_per_ticket  artifact_mb
+TF-IDF + LR category validation    1.0000    1.0000            1.2915                   0.8221       0.0143
+TF-IDF + LR priority validation    1.0000    1.0000            1.1539                   0.8721       0.0389
+ DistilBERT category validation    1.0000    1.0000          245.4296                  39.1238     268.7930
+ DistilBERT priority validation    1.0000    1.0000          242.7820                  39.9029     268.7867
+TF-IDF + LR category       test    1.0000    1.0000            1.2915                   0.8221       0.0143
+TF-IDF + LR priority       test    1.0000    1.0000            1.1539                   0.8721       0.0389
+ DistilBERT category       test    1.0000    1.0000          245.4296                  39.1238     268.7930
+ DistilBERT priority       test    1.0000    1.0000          242.7820                  39.9029     268.7867
+
+DEPLOYMENT JUSTIFICATION
+1. Deploy category: TF-IDF + LR; priority: TF-IDF + LR; the choice was frozen on validation results before test evaluation.
+2. The chosen category model achieved validation accuracy 1.0000 and macro F1 1.0000.
+3. Category CPU inference averages 0.822 ms/ticket; saved model size is 0.01 MB.
+4. TF-IDF generally needs less compute and memory; DistilBERT is justified only by sufficient measured validation improvement and acceptable latency. Actual hosting cost requires workload and pricing data.
+5. Repeated synthetic templates limit generalization; validate on real, independently collected tickets before production use.
+
+Validation-only selection reasons:
+category: DistilBERT validation macro F1 gain +0.0000 or CPU latency does not meet the preset deployment criteria.
+priority: DistilBERT validation macro F1 gain +0.0000 or CPU latency does not meet the preset deployment criteria.
+
+Timing: see benchmark_metadata.json; latency measured on validation for both split rows.
+
+ERROR ANALYSIS
+category / validation: {'both_correct': 90}
+  distilbert_wins: no observed examples.
+  baseline_wins: no observed examples.
+  both_correct: i have included the relevant details in this request. the item i received does not match the product description. i would like this resolved before my next scheduled activity. | actual=product, baseline=product, DistilBERT=product. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_correct: tracking shows the package as delivered but i did not receive it. this is blocking an important activity due today. i checked the information in my confirmation email. | actual=delivery, baseline=delivery, DistilBERT=delivery. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_wrong: no observed examples.
+priority / validation: {'both_correct': 90}
+  distilbert_wins: no observed examples.
+  baseline_wins: no observed examples.
+  both_correct: i have included the relevant details in this request. the item i received does not match the product description. i would like this resolved before my next scheduled activity. | actual=medium, baseline=medium, DistilBERT=medium. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_correct: tracking shows the package as delivered but i did not receive it. this is blocking an important activity due today. i checked the information in my confirmation email. | actual=high, baseline=high, DistilBERT=high. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_wrong: no observed examples.
+category / test: {'both_correct': 90}
+  distilbert_wins: no observed examples.
+  baseline_wins: no observed examples.
+  both_correct: this is the first time i have reported this issue. the item i bought is incompatible with my existing equipment. please help me resolve this by tomorrow. | actual=product, baseline=product, DistilBERT=product. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_correct: the product arrived with visible damage. this is causing inconvenience but i have a temporary workaround. i checked the information in my confirmation email. | actual=product, baseline=product, DistilBERT=product. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_wrong: no observed examples.
+priority / test: {'both_correct': 90}
+  distilbert_wins: no observed examples.
+  baseline_wins: no observed examples.
+  both_correct: this is the first time i have reported this issue. the item i bought is incompatible with my existing equipment. please help me resolve this by tomorrow. | actual=medium, baseline=medium, DistilBERT=medium. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_correct: the product arrived with visible damage. this is causing inconvenience but i have a temporary workaround. i checked the information in my confirmation email. | actual=medium, baseline=medium, DistilBERT=medium. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_wrong: no observed examples.

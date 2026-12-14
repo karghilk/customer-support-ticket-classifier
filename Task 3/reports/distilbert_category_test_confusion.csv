@@ -1,0 +1,6 @@
+actual,account,billing,delivery,product,technical
+account,18,0,0,0,0
+billing,0,18,0,0,0
+delivery,0,0,18,0,0
+product,0,0,0,18,0
+technical,0,0,0,0,18

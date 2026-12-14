@@ -1,0 +1,14 @@
+{
+  "category": {
+    "model": "TF-IDF + LR",
+    "reason": "DistilBERT validation macro F1 gain +0.0000 or CPU latency does not meet the preset deployment criteria.",
+    "path": "models/word_category.joblib",
+    "max_length": null
+  },
+  "priority": {
+    "model": "TF-IDF + LR",
+    "reason": "DistilBERT validation macro F1 gain +0.0000 or CPU latency does not meet the preset deployment criteria.",
+    "path": "models/word_priority.joblib",
+    "max_length": null
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "training_rows": 420,
+  "validation_rows": 90,
+  "test_rows": 90,
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+  "threads": 4,
+  "seed": 42,
+  "epochs": 3,
+  "max_length": 128,
+  "inference_benchmark": "CPU, validation texts, batch size 1, 5 warmups, 2 passes; no model load or network",
+  "training_timing": "Baseline CV + refit; DistilBERT Trainer.train includes validation and checkpoints; excludes model download/tokenization setup."
+}
