@@ -1,0 +1,55 @@
+/health: HTTP 200
+{
+  "status": "ok",
+  "model_loaded": true,
+  "model": "TF-IDF + Logistic Regression"
+}
+
+/predict: HTTP 200
+{
+  "category": "Billing",
+  "priority": "Low",
+  "confidence": 0.3414
+}
+
+/predict: HTTP 422
+{
+  "detail": [
+    {
+      "type": "string_too_short",
+      "loc": [
+        "body",
+        "text"
+      ],
+      "msg": "String should have at least 1 character",
+      "input": "",
+      "ctx": {
+        "min_length": 1
+      }
+    }
+  ]
+}
+
+/predict-batch: HTTP 200
+{
+  "count": 3,
+  "predictions": [
+    {
+      "category": "Billing",
+      "priority": "High",
+      "confidence": 0.3184
+    },
+    {
+      "category": "Delivery",
+      "priority": "Low",
+      "confidence": 0.3481
+    },
+    {
+      "category": "Product",
+      "priority": "Low",
+      "confidence": 0.3763
+    }
+  ]
+}
+
+LIVE DEMO: PASS

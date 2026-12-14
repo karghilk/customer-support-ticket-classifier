@@ -1,0 +1,5 @@
+model,target,split,accuracy,macro_f1,training_seconds,inference_ms_per_ticket,training_device,inference_device,artifact_mb
+TF-IDF + LR,category,validation,1.0,1.0,1.2914729998447,0.8220550009152956,CPU,CPU,0.014285
+TF-IDF + LR,priority,validation,1.0,1.0,1.1538913999684155,0.8721177776654562,CPU,CPU,0.038909
+DistilBERT,category,validation,1.0,1.0,245.42960050003603,39.12383000004209,CPU,CPU,268.792955
+DistilBERT,priority,validation,1.0,1.0,242.78203559992835,39.902899442758,CPU,CPU,268.786701

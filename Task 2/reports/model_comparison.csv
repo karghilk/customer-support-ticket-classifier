@@ -1,0 +1,5 @@
+target,variant,best_params,cv_macro_f1,cv_accuracy,validation_accuracy,validation_macro_f1,validation_errors,fit_seconds,reload_verified
+category,word,"{'clf__C': 0.1, 'tfidf__ngram_range': (1, 1)}",1.0,1.0,1.0,1.0,0,1.417,True
+priority,word,"{'clf__C': 0.1, 'tfidf__ngram_range': (1, 2)}",1.0,1.0,1.0,1.0,0,1.152,True
+category,word_char,"{'clf__C': 0.1, 'features__char__ngram_range': (3, 4), 'features__word__ngram_range': (1, 1)}",1.0,1.0,1.0,1.0,0,8.365,True
+priority,word_char,"{'clf__C': 0.1, 'features__char__ngram_range': (3, 4), 'features__word__ngram_range': (1, 1)}",1.0,1.0,1.0,1.0,0,7.749,True

@@ -1,0 +1,5 @@
+1. Deploy category: TF-IDF + LR; priority: TF-IDF + LR; the choice was frozen on validation results before test evaluation.
+2. The chosen category model achieved validation accuracy 1.0000 and macro F1 1.0000.
+3. Category CPU inference averages 0.822 ms/ticket; saved model size is 0.01 MB.
+4. TF-IDF generally needs less compute and memory; DistilBERT is justified only by sufficient measured validation improvement and acceptable latency. Actual hosting cost requires workload and pricing data.
+5. Repeated synthetic templates limit generalization; validate on real, independently collected tickets before production use.

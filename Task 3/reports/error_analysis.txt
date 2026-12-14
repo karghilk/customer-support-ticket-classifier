@@ -1,0 +1,24 @@
+category / validation: {'both_correct': 90}
+  distilbert_wins: no observed examples.
+  baseline_wins: no observed examples.
+  both_correct: i have included the relevant details in this request. the item i received does not match the product description. i would like this resolved before my next scheduled activity. | actual=product, baseline=product, DistilBERT=product. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_correct: tracking shows the package as delivered but i did not receive it. this is blocking an important activity due today. i checked the information in my confirmation email. | actual=delivery, baseline=delivery, DistilBERT=delivery. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_wrong: no observed examples.
+priority / validation: {'both_correct': 90}
+  distilbert_wins: no observed examples.
+  baseline_wins: no observed examples.
+  both_correct: i have included the relevant details in this request. the item i received does not match the product description. i would like this resolved before my next scheduled activity. | actual=medium, baseline=medium, DistilBERT=medium. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_correct: tracking shows the package as delivered but i did not receive it. this is blocking an important activity due today. i checked the information in my confirmation email. | actual=high, baseline=high, DistilBERT=high. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_wrong: no observed examples.
+category / test: {'both_correct': 90}
+  distilbert_wins: no observed examples.
+  baseline_wins: no observed examples.
+  both_correct: this is the first time i have reported this issue. the item i bought is incompatible with my existing equipment. please help me resolve this by tomorrow. | actual=product, baseline=product, DistilBERT=product. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_correct: the product arrived with visible damage. this is causing inconvenience but i have a temporary workaround. i checked the information in my confirmation email. | actual=product, baseline=product, DistilBERT=product. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_wrong: no observed examples.
+priority / test: {'both_correct': 90}
+  distilbert_wins: no observed examples.
+  baseline_wins: no observed examples.
+  both_correct: this is the first time i have reported this issue. the item i bought is incompatible with my existing equipment. please help me resolve this by tomorrow. | actual=medium, baseline=medium, DistilBERT=medium. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_correct: the product arrived with visible damage. this is causing inconvenience but i have a temporary workaround. i checked the information in my confirmation email. | actual=medium, baseline=medium, DistilBERT=medium. Hypothesis: Both models may recognize clear issue or urgency cues.
+  both_wrong: no observed examples.

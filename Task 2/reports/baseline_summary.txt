@@ -1,0 +1,89 @@
+CUSTOMER SUPPORT TICKET CLASSIFIER - BASELINE
+Train: 420 | Validation: 90 | Test: untouched
+5-fold stratified cross-validation on training only; refit by macro F1.
+
+word / category: accuracy 1.0000, macro F1 1.0000, CV macro F1 1.0000, errors 0, fit 1.417s
+  Best parameters: {'clf__C': 0.1, 'tfidf__ngram_range': (1, 1)}
+  Confusion matrix (rows actual, columns predicted):
+           account  billing  delivery  product  technical
+actual                                                   
+account         18        0         0        0          0
+billing          0       18         0        0          0
+delivery         0        0        18        0          0
+product          0        0         0       18          0
+technical        0        0         0        0         18
+word / priority: accuracy 1.0000, macro F1 1.0000, CV macro F1 1.0000, errors 0, fit 1.152s
+  Best parameters: {'clf__C': 0.1, 'tfidf__ngram_range': (1, 2)}
+  Confusion matrix (rows actual, columns predicted):
+        high  low  medium
+actual                   
+high      30    0       0
+low        0   30       0
+medium     0    0      30
+word_char / category: accuracy 1.0000, macro F1 1.0000, CV macro F1 1.0000, errors 0, fit 8.365s
+  Best parameters: {'clf__C': 0.1, 'features__char__ngram_range': (3, 4), 'features__word__ngram_range': (1, 1)}
+  Confusion matrix (rows actual, columns predicted):
+           account  billing  delivery  product  technical
+actual                                                   
+account         18        0         0        0          0
+billing          0       18         0        0          0
+delivery         0        0        18        0          0
+product          0        0         0       18          0
+technical        0        0         0        0         18
+word_char / priority: accuracy 1.0000, macro F1 1.0000, CV macro F1 1.0000, errors 0, fit 7.749s
+  Best parameters: {'clf__C': 0.1, 'features__char__ngram_range': (3, 4), 'features__word__ngram_range': (1, 1)}
+  Confusion matrix (rows actual, columns predicted):
+        high  low  medium
+actual                   
+high      30    0       0
+low        0   30       0
+medium     0    0      30
+
+BONUS COMPARISON (word + char minus word, validation):
+category: accuracy delta +0.0000; macro F1 delta +0.0000
+priority: accuracy delta +0.0000; macro F1 delta +0.0000
+
+TOP 10 CONFUSING VALIDATION TICKETS (actual errors first, then smallest probability margins):
+1. [correct_low_margin] i am following up after reviewing my recent activity. the shipping address on my order is incorrect. i would like this resolved before my next scheduled activity.
+   category: delivery -> delivery; priority: medium -> medium
+   focus=category; probability=0.2711; margin=0.0698
+   Hypothesis: Correct but relatively ambiguous: delivery and account compete; cues for each: incorrect, order, shipping / my, address, activity. Reused synthetic context may dilute distinguishing cues.
+2. [correct_low_margin] a component is missing from the package i received. the issue has stopped my current work and needs urgent attention. i checked the available options before contacting you.
+   category: product -> product; priority: high -> high
+   focus=category; probability=0.2929; margin=0.0913
+   Hypothesis: Correct but relatively ambiguous: product and billing compete; cues for each: received, component, missing / has, available, my. Reused synthetic context may dilute distinguishing cues.
+3. [correct_low_margin] the shipping address on my order is incorrect. please review this whenever convenient. i noticed this yesterday evening.
+   category: delivery -> delivery; priority: low -> low
+   focus=category; probability=0.2842; margin=0.0959
+   Hypothesis: Correct but relatively ambiguous: delivery and account compete; cues for each: incorrect, order, shipping / address, convenient, review. Reused synthetic context may dilute distinguishing cues.
+4. [correct_low_margin] this is the first time i have reported this issue. the mobile app closes whenever i open the checkout screen. this is causing inconvenience but i have a temporary workaround.
+   category: technical -> technical; priority: medium -> medium
+   focus=priority; probability=0.4013; margin=0.0984
+   Hypothesis: Correct but relatively ambiguous: medium and high compete; cues for each: but have, causing, causing inconvenience / time, this is, issue. Reused synthetic context may dilute distinguishing cues.
+5. [correct_low_margin] this is the first time i have reported this issue. the shipping address on my order is incorrect. there is a time sensitive deadline approaching today.
+   category: delivery -> delivery; priority: high -> high
+   focus=category; probability=0.2885; margin=0.0991
+   Hypothesis: Correct but relatively ambiguous: delivery and account compete; cues for each: incorrect, order, shipping / address, my, today. Reused synthetic context may dilute distinguishing cues.
+6. [correct_low_margin] i have included the relevant details in this request. the product arrived with visible damage. the issue has stopped my current work and needs urgent attention.
+   category: product -> product; priority: high -> high
+   focus=category; probability=0.2897; margin=0.1006
+   Hypothesis: Correct but relatively ambiguous: product and delivery compete; cues for each: product, damage, visible / has, arrived, my. Reused synthetic context may dilute distinguishing cues.
+7. [correct_low_margin] i have included the relevant details in this request. the shipping address on my order is incorrect. please help me resolve this by tomorrow.
+   category: delivery -> delivery; priority: medium -> medium
+   focus=category; probability=0.3009; margin=0.1062
+   Hypothesis: Correct but relatively ambiguous: delivery and account compete; cues for each: incorrect, order, shipping / in, address, my. Reused synthetic context may dilute distinguishing cues.
+8. [correct_low_margin] i am following up after reviewing my recent activity. the refund has not appeared in my bank account. this is causing inconvenience but i have a temporary workaround.
+   category: billing -> billing; priority: medium -> medium
+   focus=category; probability=0.3089; margin=0.1122
+   Hypothesis: Correct but relatively ambiguous: billing and delivery compete; cues for each: account, appeared, bank / but, not, has. Reused synthetic context may dilute distinguishing cues.
+9. [correct_low_margin] i would appreciate guidance on the next steps. the website returns an error when i submit the form. this is blocking an important activity due today.
+   category: technical -> technical; priority: high -> high
+   focus=priority; probability=0.4253; margin=0.1212
+   Hypothesis: Correct but relatively ambiguous: high and medium compete; cues for each: an, today, blocking / next, the next, would. Reused synthetic context may dilute distinguishing cues.
+10. [correct_low_margin] i have included the relevant details in this request. the shipping address on my order is incorrect. this is not affecting my current plans.
+   category: delivery -> delivery; priority: low -> low
+   focus=category; probability=0.3103; margin=0.1221
+   Hypothesis: Correct but relatively ambiguous: delivery and account compete; cues for each: incorrect, order, shipping / in, my, address. Reused synthetic context may dilute distinguishing cues.
+
+Limitation: repeated synthetic issue and urgency templates appear across splits; scores are not real-world generalization evidence.
+Model save/reload verification: PASS

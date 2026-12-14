@@ -1,0 +1,82 @@
+[
+  {
+    "target": "category",
+    "variant": "word",
+    "best_params": {
+      "clf__C": 0.1,
+      "tfidf__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "cv_macro_f1": 1.0,
+    "cv_accuracy": 1.0,
+    "validation_accuracy": 1.0,
+    "validation_macro_f1": 1.0,
+    "validation_errors": 0,
+    "fit_seconds": 1.417,
+    "reload_verified": true
+  },
+  {
+    "target": "priority",
+    "variant": "word",
+    "best_params": {
+      "clf__C": 0.1,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "cv_macro_f1": 1.0,
+    "cv_accuracy": 1.0,
+    "validation_accuracy": 1.0,
+    "validation_macro_f1": 1.0,
+    "validation_errors": 0,
+    "fit_seconds": 1.152,
+    "reload_verified": true
+  },
+  {
+    "target": "category",
+    "variant": "word_char",
+    "best_params": {
+      "clf__C": 0.1,
+      "features__char__ngram_range": [
+        3,
+        4
+      ],
+      "features__word__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "cv_macro_f1": 1.0,
+    "cv_accuracy": 1.0,
+    "validation_accuracy": 1.0,
+    "validation_macro_f1": 1.0,
+    "validation_errors": 0,
+    "fit_seconds": 8.365,
+    "reload_verified": true
+  },
+  {
+    "target": "priority",
+    "variant": "word_char",
+    "best_params": {
+      "clf__C": 0.1,
+      "features__char__ngram_range": [
+        3,
+        4
+      ],
+      "features__word__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "cv_macro_f1": 1.0,
+    "cv_accuracy": 1.0,
+    "validation_accuracy": 1.0,
+    "validation_macro_f1": 1.0,
+    "validation_errors": 0,
+    "fit_seconds": 7.749,
+    "reload_verified": true
+  }
+]
